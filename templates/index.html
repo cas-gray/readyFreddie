@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<script type="text/javascript">
+    function loading() {
+        document.getElementById("loading-div").style.display = "block";
+    }
+</script>
+<html>
+    <head>
+        <title>ReadyFreddie: Tournament Checkin Calculator</title>
+    </head>
+    <body>
+        <h1>ReadyFreddie: Tournament Checkin Calculator</h1>
+        <div>Enter the askFred tournament URL below to get a list of expected equipment checks for each event!</div><br>
+        <form action="/" onsubmit="loading()">
+        <label>askFred URL: </label><input type="text" name="askfred_url"/>
+        <input type="submit" value="Calculate"/><br>
+        </form>
+        <br><hr><br>
+        <div id="loading-div" style="display: none">
+            <img src="static/Loading_icon.gif" alt="Loading"/>
+        </div>
+        {% if err %}
+            <h2>{{ err["type"] }}</h2>
+            <div>
+                {{ err["text"] }}
+            </div>
+        {% elif res %}
+            <h2>Tournament Checkins: {{ name }}</h2>
+            {% for time in res %}
+                <h3>{{ time }}: {{res[time]['new_fencers']}} new fencers</h3>
+                {% for event in res[time]["events"] %}
+                    <div>
+                        New fencers for {{ event }}: {{res[time]["events"][event]["new_fencers"]}} ({{res[time]["events"][event] ["seen_fencers"]}} already seen)<br>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+        <br><hr><br>
+        <h2>About</h2>
+        Code Provided under <a href="license">MIT License</a> <br>
+        Github: <a href="https://github.com/cas-gray/readyFreddie">Link</a>
+
+    </body>
+</html>
