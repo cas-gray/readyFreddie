@@ -174,7 +174,7 @@ def get_ready_freddie_text(events: list[Event]) -> str:
         ret_str += (f"{time}: {json[time]['new_fencers']} new fencers\n")
         for event in json[time]["events"]:
             event_json = json[time]["events"][event]
-            ret_str += (f"\tNew fencers for {event}: {event_json["new_fencers"]} ({event_json["seen_fencers"]} already seen)\n")
+            ret_str += (f"\tNew fencers for {event}: {event_json["new_fencers"]} ({event_json["prev_inspected_fencers"]} already inspected)\n")
 
     return ret_str
 
@@ -217,7 +217,7 @@ def get_ready_freddie_json(events: list[Event]) -> dict:
                 json_out[current_time] = {}
                 json_out[current_time]["events"] = current_events
                 json_out[current_time]["new_fencers"] = sum(e["new_fencers"] for e in current_events.values())
-                json_out[current_time]["seen_fencers"] = sum(e ["seen_fencers"] for e in current_events.values())
+                json_out[current_time]["prev_inspected_fencers"] = sum(e["prev_inspected_fencers"] for e in current_events.values())
 
             current_time = event.time
             current_events = {}
@@ -228,13 +228,13 @@ def get_ready_freddie_json(events: list[Event]) -> dict:
                 new_fencers.append(fencer)
                 seen_fencers.append(fencer)
         num_seen = len(event.fencers) - len(new_fencers)
-        current_events.update({event.name: {"new_fencers": len(new_fencers), "seen_fencers": num_seen}})
+        current_events.update({event.name: {"new_fencers": len(new_fencers), "prev_inspected_fencers": num_seen}})
 
     # handle the final time slot
     json_out[current_time] = {}
     json_out[current_time]["events"] = current_events
     json_out[current_time]["new_fencers"] = sum(e["new_fencers"] for e in current_events.values())
-    json_out[current_time]["seen_fencers"] = sum(e ["seen_fencers"] for e in current_events.values())
+    json_out[current_time]["prev_inspected_fencers"] = sum(e["prev_inspected_fencers"] for e in current_events.values())
 
 
     return json_out

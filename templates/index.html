@@ -6,11 +6,19 @@
 </script>
 <html>
     <head>
-        <title>ReadyFreddie: Tournament Checkin Calculator</title>
+        <title>ReadyFreddie: Tournament Equipment Check Calculator</title>
     </head>
     <body>
         <h1>ReadyFreddie: Tournament Checkin Calculator</h1>
         <div>Enter the askFred tournament URL below to get a list of expected equipment checks for each event!</div><br>
+        <div>ReadyFreddie is a simple schedule checker, which looks at registrations for a tournament on askFred, and
+            sees which fencers are fencing multiple events. For each event it counts the number of fencers that have
+            already fenced in previous events and have already had their equipment checked. </div><br>
+        <div><b>Note: ReadyFreddie does not have access to Fencing Time Live or any other source of live information.</b> It's
+            solely basing its report on the schedule of events and lists of registrations on askFred. Fencers marked
+            "already inspected" for an event are those that are registered to fence in earlier events, and will
+            (hopefully) have been already inspected by the time fencers are checking in for this event.
+        </div><br>
         <form action="/" onsubmit="loading()">
         <label>askFred URL: </label><input type="text" name="askfred_url"/>
         <input type="submit" value="Calculate"/><br>
@@ -30,7 +38,7 @@
                 <h3>{{ time }}: {{res[time]['new_fencers']}} new fencers</h3>
                 {% for event in res[time]["events"] %}
                     <div>
-                        New fencers for {{ event }}: {{res[time]["events"][event]["new_fencers"]}} ({{res[time]["events"][event] ["seen_fencers"]}} already seen)<br>
+                        New fencers for {{ event }}: {{res[time]["events"][event]["new_fencers"]}} ({{res[time]["events"][event] ["prev_inspected_fencers"]}} already inspected)<br>
                     </div>
                 {% endfor %}
             {% endfor %}
