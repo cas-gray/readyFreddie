@@ -6,10 +6,32 @@
 </script>
 <html>
     <head>
+        <style>
+            body {
+                background-color: #fdf9ee;
+            }
+
+            .header-container {
+                display: flex;
+                align-items: center; /* Vertically centers the items */
+                gap: 15px;           /* Adds space between the image and text */
+                }
+
+                .header-logo {
+                height: 50px;        /* Define your desired image height */
+                width: auto;
+                }
+
+        </style>
         <title>ReadyFreddie: Tournament Equipment Check Calculator</title>
     </head>
     <body>
-        <h1>ReadyFreddie: Tournament Checkin Calculator</h1>
+        <header class="header-container">
+            <img src="static/site_icon.png" alt="Logo" class="header-logo">
+            <h1>ReadyFreddie: Tournament Equipment Check Calculator</h1>
+        </header>
+
+
         <div>Enter the askFred tournament URL below to get a list of expected equipment checks for each event!</div><br>
         <div>ReadyFreddie is a simple schedule checker, which looks at registrations for a tournament on askFred, and
             sees which fencers are fencing multiple events. For each event it counts the number of fencers that have
